@@ -23,9 +23,10 @@ data class ObsidianReleaseInfo(
  */
 object ObsidianUpdater {
     private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/itsjatin080/friendly-os/releases/latest"
+        "https://api.github.com/repos/itsjatin080/friendly-os/releases/tags/latest"
     private const val PREF_NAME = "obsidian_updater"
     private const val KEY_LAST_CHECK_MS = "last_check_ms"
+    private const val KEY_INSTALLED_PUBLISHED_AT = "installed_published_at"
     private const val CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000L
 
     fun currentVersionName(context: Context): String = runCatching {
@@ -57,8 +58,11 @@ object ObsidianUpdater {
             conn.disconnect()
 
             val json = JSONObject(body)
-            val tag = json.optString("tag_name", "").trim()
-            if (tag.isEmpty() || !isNewerSemver(tag, currentVersionName(context))) {
+            val nameOrTag = json.optString("name", json.optString("tag_name", "latest")).trim()
+            val publishedAt = json.optString("published_at", "").trim()
+            val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            val lastInstalled = prefs.getString(KEY_INSTALLED_PUBLISHED_AT, null)
+            if (publishedAt.isNotEmpty() && publishedAt == lastInstalled) {
                 return@runCatching null
             }
 
@@ -68,7 +72,7 @@ object ObsidianUpdater {
                 val name = asset.optString("name", "")
                 val url = asset.optString("browser_download_url", "")
                 if (name.endsWith(".apk", ignoreCase = true) && url.isNotBlank()) {
-                    return@runCatching ObsidianReleaseInfo(tagName = tag, apkDownloadUrl = url)
+                    return@runCatching ObsidianReleaseInfo(tagName = nameOrTag, apkDownloadUrl = url)
                 }
             }
             null
