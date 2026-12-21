@@ -38,3 +38,14 @@ fun Modifier.obsidianLiquidGlass(
         .background(fillBrush)
         .border(0.8.dp, borderBrush, shape)
 }
+
+enum class ObsidianIconStyle(val label: String) {
+    ORIGINAL("Original"),
+    MONOCHROME_GRAYSCALE("Monochrome Grayscale"),
+    OBSIDIAN_LINE("Obsidian Line"),
+}
+
+fun obsidianMonochromeColorFilter(): androidx.compose.ui.graphics.ColorFilter =
+    androidx.compose.ui.graphics.ColorFilter.colorMatrix(
+        androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(0f) },
+    )
