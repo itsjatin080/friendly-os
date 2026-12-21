@@ -41,6 +41,22 @@ jobs:
       - name: Build Signed Release APK
         run: ./gradlew assembleRelease -PdebugSignRelease=true --no-daemon --stacktrace
 
+      - name: APK Size Summary
+        run: ls -lh app/build/outputs/apk/**/*.apk || true
+
+      - name: Run Lint (Debug)
+        continue-on-error: true
+        run: ./gradlew lintDebug --no-daemon
+
+      - name: Upload Lint Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report-debug
+          path: app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload Signed Release APK artifact
         uses: actions/upload-artifact@v4
         with:
