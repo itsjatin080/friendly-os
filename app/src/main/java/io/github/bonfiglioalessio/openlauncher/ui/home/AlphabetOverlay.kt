@@ -77,8 +77,10 @@ import io.github.bonfiglioalessio.openlauncher.ui.components.AppRow
 import io.github.bonfiglioalessio.openlauncher.ui.components.ExpandableAppRow
 import io.github.bonfiglioalessio.openlauncher.ui.components.FolderRow
 import io.github.bonfiglioalessio.openlauncher.ui.components.InlineNotificationActions
+import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianSearchCapsule
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianSlideBar
 import io.github.bonfiglioalessio.openlauncher.ui.components.obsidianFocusedAppPill
+import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianColors
 import io.github.bonfiglioalessio.openlauncher.ui.theme.LocalOverlayText
 import io.github.bonfiglioalessio.openlauncher.ui.theme.HomeTextColor
 import io.github.bonfiglioalessio.openlauncher.ui.theme.HomeTextColorDim
@@ -377,6 +379,7 @@ fun AlphabetOverlay(
             ),
             modifier = Modifier
                 .fillMaxSize()
+                .background(ObsidianColors.PitchBlack)
                 .graphicsLayer { translationY = sectionNudgeY.value },
         ) {
             itemsIndexed(
@@ -598,36 +601,15 @@ fun AlphabetOverlay(
             }
         }
 
-        val searchBtnInteraction = remember { MutableInteractionSource() }
-        Box(
+        ObsidianSearchCapsule(
+            placeholder = "Search Apps",
+            onClick = { if (!isScrubbing && isActive) onOpenSearch() },
             modifier = Modifier
-                .align(if (leftHandMode) Alignment.BottomStart else Alignment.BottomEnd)
+                .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
-                .padding(
-                    start = if (leftHandMode) 64.dp else 0.dp,
-                    end = if (leftHandMode) 0.dp else 64.dp,
-                    bottom = 28.dp,
-                )
-                .size(52.dp)
-                .graphicsLayer { alpha = otherSectionsAlphaState.value }
-                .clip(CircleShape)
-                .background(Color(0xBB1C1C1E))
-                .border(1.dp, HomeTextColor.copy(alpha = 0.22f), CircleShape)
-                .clickable(
-                    interactionSource = searchBtnInteraction,
-                    indication = null,
-                    enabled = !isScrubbing && isActive,
-                    onClick = onOpenSearch,
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_search),
-                contentDescription = stringResource(R.string.search_placeholder),
-                tint = HomeTextColor,
-                modifier = Modifier.size(22.dp),
-            )
-        }
+                .padding(bottom = 12.dp)
+                .graphicsLayer { alpha = otherSectionsAlphaState.value },
+        )
     }
 }
 

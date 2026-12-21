@@ -66,7 +66,7 @@ fun ObsidianSearchCapsule(
                 )
                 .padding(horizontal = 18.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Start,
+            horizontalArrangement = Arrangement.Center,
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_search),
@@ -86,13 +86,13 @@ fun ObsidianSearchCapsule(
         }
 
         if (showGestureIndicator) {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
             Box(
                 modifier = Modifier
-                    .width(96.dp)
-                    .height(3.5.dp)
+                    .width(134.dp)
+                    .height(4.dp)
                     .clip(CircleShape)
-                    .background(ObsidianColors.LuminousWhite.copy(alpha = 0.35f)),
+                    .background(ObsidianColors.LuminousWhite.copy(alpha = 0.85f)),
             )
         }
     }

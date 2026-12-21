@@ -122,6 +122,8 @@ import io.github.bonfiglioalessio.openlauncher.ui.components.LocalIconPackKey
 import io.github.bonfiglioalessio.openlauncher.ui.components.MediaPlayerWidget
 import io.github.bonfiglioalessio.openlauncher.ui.components.mediaDismissKey
 import io.github.bonfiglioalessio.openlauncher.ui.components.NiagaraWaveRail
+import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianControlCenter
+import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianMusicPill
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianSearchCapsule
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianSlideBar
 import io.github.bonfiglioalessio.openlauncher.ui.components.RotaryVolumeDial
@@ -1261,8 +1263,30 @@ fun HomeScreen(
             val restingAlpha = if (!isAlphabetBrowse && !isScrubbing) 0.58f else 0.78f
 
             if (isHomeUiMode) {
+                var showControlCenter by remember { mutableStateOf(false) }
+                // Top-edge pull-down trigger zone for Control Center
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .fillMaxWidth()
+                        .height(36.dp)
+                        .pointerInput(Unit) {
+                            detectVerticalDragGestures { _, dragAmount ->
+                                if (dragAmount > 18f) showControlCenter = true
+                            }
+                        },
+                )
                 RotaryVolumeDial(
                     modifier = Modifier.align(Alignment.CenterEnd),
+                )
+                ObsidianMusicPill(
+                    state = mediaState,
+                    onTogglePlayPause = { viewModel.toggleMediaPlayPause() },
+                    onOpenApp = { viewModel.openMediaApp() },
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .navigationBarsPadding()
+                        .padding(bottom = 116.dp),
                 )
                 ObsidianSearchCapsule(
                     placeholder = "Search",
@@ -1271,6 +1295,14 @@ fun HomeScreen(
                         .align(Alignment.BottomCenter)
                         .navigationBarsPadding()
                         .padding(bottom = 12.dp),
+                )
+                ObsidianControlCenter(
+                    isVisible = showControlCenter,
+                    mediaState = mediaState,
+                    onPrevious = { viewModel.skipMediaPrevious() },
+                    onTogglePlayPause = { viewModel.toggleMediaPlayPause() },
+                    onNext = { viewModel.skipMediaNext() },
+                    onDismiss = { showControlCenter = false },
                 )
             }
 
