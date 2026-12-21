@@ -1,7 +1,10 @@
 package io.github.bonfiglioalessio.openlauncher.ui.components
 
+import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
 import android.provider.Settings
+import android.view.KeyEvent
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -215,7 +218,16 @@ fun ObsidianMusicPill(
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = ripple(bounded = true, color = ObsidianColors.LuminousWhite.copy(alpha = 0.2f)),
-                    onClick = onTogglePlayPause,
+                    onClick = {
+                        if (state == null) {
+                            runCatching {
+                                val am = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+                                am?.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
+                                am?.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
+                            }
+                        }
+                        onTogglePlayPause()
+                    },
                 ),
             contentAlignment = Alignment.Center,
         ) {
