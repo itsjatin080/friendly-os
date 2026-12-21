@@ -134,9 +134,10 @@ fun ObsidianMusicPill(
                     .padding(start = 10.dp),
             )
         } else {
-            if (state?.artwork != null) {
+            val art = state?.artwork
+            if (art != null) {
                 Image(
-                    bitmap = state.artwork,
+                    bitmap = art,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     colorFilter = monochromeFilter,
