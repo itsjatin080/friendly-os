@@ -9,9 +9,6 @@
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- Android 15+: lets the default launcher see and unlock the Private Space profile. -->
     <uses-permission android:name="android.permission.ACCESS_HIDDEN_PROFILES" />
-    <uses-permission android:name="android.permission.READ_CALENDAR" />
-    <!-- Opt-in: Settings → Search contacts lists matching names in Search (in memory only). -->
-    <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <application
         android:name=".OpenLauncherApp"
@@ -70,19 +67,6 @@
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
-        </service>
-
-        <service
-            android:name=".service.ScreenLockAccessibilityService"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/screen_lock_accessibility_service" />
         </service>
 
     </application>
