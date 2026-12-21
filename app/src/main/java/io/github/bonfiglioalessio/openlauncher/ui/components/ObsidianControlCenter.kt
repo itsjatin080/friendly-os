@@ -80,6 +80,7 @@ import io.github.bonfiglioalessio.openlauncher.data.media.MediaPlaybackState
 import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianColors
 import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianTokens
 import io.github.bonfiglioalessio.openlauncher.ui.theme.obsidianLiquidGlass
+import io.github.bonfiglioalessio.openlauncher.util.ObsidianShizukuBridge
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -304,6 +305,9 @@ fun ObsidianControlCenter(
                         title = "Wi-Fi",
                         isActive = isWifiActive,
                         onClick = {
+                            if (ObsidianShizukuBridge.isShizukuReady(context)) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                                 openIntentSafely(
                                     Intent(Settings.Panel.ACTION_WIFI),
@@ -319,6 +323,9 @@ fun ObsidianControlCenter(
                         title = "5G",
                         isActive = isCellularActive,
                         onClick = {
+                            if (ObsidianShizukuBridge.isShizukuReady(context)) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                                 openIntentSafely(
                                     Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY),

@@ -126,6 +126,7 @@ import io.github.bonfiglioalessio.openlauncher.ui.components.NiagaraWaveRail
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianControlCenter
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianDynamicIsland
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianMusicPill
+import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianMusicPlayerOverlay
 import io.github.bonfiglioalessio.openlauncher.util.ObsidianReleaseInfo
 import io.github.bonfiglioalessio.openlauncher.util.ObsidianUpdater
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianSearchCapsule
@@ -1270,6 +1271,7 @@ fun HomeScreen(
 
             if (isHomeUiMode) {
                 var showControlCenter by remember { mutableStateOf(false) }
+                var showMusicPlayerOverlay by remember { mutableStateOf(false) }
                 var availableUpdate by remember { mutableStateOf<ObsidianReleaseInfo?>(null) }
                 LaunchedEffect(Unit) {
                     if (ObsidianUpdater.shouldCheckToday(context)) {
@@ -1299,7 +1301,7 @@ fun HomeScreen(
                 ObsidianMusicPill(
                     state = mediaState,
                     onTogglePlayPause = { viewModel.toggleMediaPlayPause() },
-                    onOpenApp = { viewModel.openMediaApp(context) },
+                    onOpenApp = { showMusicPlayerOverlay = true },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .navigationBarsPadding()
@@ -1320,6 +1322,15 @@ fun HomeScreen(
                     onTogglePlayPause = { viewModel.toggleMediaPlayPause() },
                     onNext = { viewModel.skipMediaNext() },
                     onDismiss = { showControlCenter = false },
+                )
+                ObsidianMusicPlayerOverlay(
+                    isVisible = showMusicPlayerOverlay,
+                    state = mediaState,
+                    onPrevious = { viewModel.skipMediaPrevious() },
+                    onTogglePlayPause = { viewModel.toggleMediaPlayPause() },
+                    onNext = { viewModel.skipMediaNext() },
+                    onOpenApp = { viewModel.openMediaApp(context) },
+                    onDismiss = { showMusicPlayerOverlay = false },
                 )
             }
 
