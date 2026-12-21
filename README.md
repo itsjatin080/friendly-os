@@ -1,3 +1,7 @@
+<h2 align="center">Obsidian Launcher v0.1 — <a href="https://github.com/itsjatin080/friendly-os/releases/download/v0.1-latest/app-release.apk">Download APK</a></h2>
+
+> **Note:** Built on top of `openLauncher`. Screenshots below are from upstream `openLauncher` and do **not** reflect the Obsidian monochrome OLED + Liquid Glass UI.
+
 <p align="center">
   <img src="docs/icon.png" width="88" height="88" alt="OpenLauncher icon" />
 </p>
