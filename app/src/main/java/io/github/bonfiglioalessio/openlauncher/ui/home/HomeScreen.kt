@@ -124,6 +124,7 @@ import io.github.bonfiglioalessio.openlauncher.ui.components.MediaPlayerWidget
 import io.github.bonfiglioalessio.openlauncher.ui.components.mediaDismissKey
 import io.github.bonfiglioalessio.openlauncher.ui.components.NiagaraWaveRail
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianControlCenter
+import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianDynamicIsland
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianMusicPill
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianSearchCapsule
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianSlideBar
@@ -1279,6 +1280,12 @@ fun HomeScreen(
                 )
                 RotaryVolumeDial(
                     modifier = Modifier.align(Alignment.CenterEnd),
+                )
+                ObsidianDynamicIsland(
+                    mediaState = mediaState,
+                    onTogglePlayPause = { viewModel.toggleMediaPlayPause() },
+                    onOpenMediaApp = { viewModel.openMediaApp(context) },
+                    modifier = Modifier.align(Alignment.TopCenter),
                 )
                 ObsidianMusicPill(
                     state = mediaState,
