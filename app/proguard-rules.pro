@@ -11,3 +11,8 @@
 
 # Reflection used for StatusBarManager.expandNotificationsPanel
 -dontwarn android.app.StatusBarManager
+
+# Obsidian Launcher v0.4 keep rules
+-keep class io.github.bonfiglioalessio.openlauncher.ObsidianCrashRecoveryActivity { *; }
+-keep class io.github.bonfiglioalessio.openlauncher.service.MediaNotificationListener { *; }
+-keep class io.github.bonfiglioalessio.openlauncher.util.ObsidianShizukuBridge { *; }

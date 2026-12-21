@@ -26,8 +26,8 @@ android {
         applicationId = "com.obsidian.launcher"
         minSdk = 26
         targetSdk = 36
-        versionCode = 28
-        versionName = "1.6.0"
+        versionCode = 29
+        versionName = "0.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
