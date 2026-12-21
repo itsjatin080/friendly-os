@@ -36,14 +36,14 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Build Signed Release APK
+        run: ./gradlew assembleRelease -PdebugSignRelease=true --no-daemon --stacktrace
 
-      - name: Upload Debug APK artifact
+      - name: Upload Signed Release APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ObsidianLauncher-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: ObsidianLauncher-release-apk
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -52,7 +52,7 @@ jobs:
         with:
           tag_name: v0.1-latest
           name: Obsidian Launcher v0.1 (Latest Build)
-          files: app/build/outputs/apk/debug/*.apk
+          files: app/build/outputs/apk/release/*.apk
           prerelease: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
