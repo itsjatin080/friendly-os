@@ -1,5 +1,10 @@
 package io.github.bonfiglioalessio.openlauncher.ui.components
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -52,6 +57,19 @@ fun ObsidianMusicPill(
 ) {
     val pillShape = RoundedCornerShape(999.dp)
     val isPlaying = state?.isPlaying == true
+    val wavePhase = if (isPlaying) {
+        rememberInfiniteTransition(label = "musicWave").animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 900),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "wavePhase",
+        ).value
+    } else {
+        0.5f
+    }
 
     Row(
         modifier = modifier
@@ -81,7 +99,8 @@ fun ObsidianMusicPill(
 
             for (i in 0 until count) {
                 val x = i * step + step * 0.5f
-                val halfH = (size.height * 0.46f * WAVEFORM_HEIGHTS[i]).coerceAtLeast(2.dp.toPx())
+                val pulse = if (isPlaying) (0.75f + 0.35f * kotlin.math.sin((i + wavePhase * 6f).toDouble()).toFloat()) else 1f
+                val halfH = (size.height * 0.46f * WAVEFORM_HEIGHTS[i] * pulse).coerceAtLeast(2.dp.toPx())
                 val color = if (i < activeCutoff) {
                     ObsidianColors.LuminousWhite.copy(alpha = if (isPlaying) 0.92f else 0.72f)
                 } else {

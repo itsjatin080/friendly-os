@@ -79,6 +79,7 @@ import io.github.bonfiglioalessio.openlauncher.R
 import io.github.bonfiglioalessio.openlauncher.data.media.MediaPlaybackState
 import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianColors
 import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianTokens
+import io.github.bonfiglioalessio.openlauncher.ui.theme.obsidianLiquidGlass
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -236,6 +237,9 @@ fun ObsidianControlCenter(
                 val p = enterProgress.value
                 alpha = p
                 translationY = (1f - p) * -48f
+                val s = 0.97f + 0.03f * p
+                scaleX = s
+                scaleY = s
             }
             .background(ObsidianColors.PitchBlack.copy(alpha = 0.94f))
             .pointerInput(Unit) {
@@ -533,9 +537,7 @@ private fun ControlCenterMediaCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(cardShape)
-            .background(ObsidianColors.SmokedGlass)
-            .border(ObsidianTokens.HairlineWidth, ObsidianColors.HairlineBorderStrong, cardShape)
+            .obsidianLiquidGlass(cardShape)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {

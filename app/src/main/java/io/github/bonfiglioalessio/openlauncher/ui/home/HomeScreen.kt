@@ -1326,7 +1326,7 @@ fun HomeScreen(
                 }
             }
 
-            if (!homePrefs.alphabetOnBothSides) {
+            if (!isAlphabetBrowse && !homePrefs.alphabetOnBothSides) {
                 val isSingleVisible = railVisibility.leftVisible || railVisibility.rightVisible
                 NiagaraWaveRail(
                     entries = appIndex.railEntries,
