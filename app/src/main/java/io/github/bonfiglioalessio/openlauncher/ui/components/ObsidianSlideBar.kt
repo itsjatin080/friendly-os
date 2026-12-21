@@ -20,14 +20,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
@@ -42,7 +45,8 @@ import kotlin.math.sin
 
 /**
  * Curved semicircular translucent smoked-glass A–Z Slide Bar for the Apps screen.
- * Highlights the active letter in #F5F5F7 beside a tiny horizontal silver pointer tick
+ * Confined cleanly to the rightmost ~56.dp with a smooth arc (no sharp triangular wedge),
+ * highlights the active letter in #F5F5F7 beside a tiny horizontal silver pointer tick,
  * and triggers crisp haptic ticks when scrubbing letters.
  */
 @Composable
@@ -54,7 +58,6 @@ fun ObsidianSlideBar(
 ) {
     if (letters.isEmpty()) return
 
-    val density = LocalDensity.current
     val haptic = LocalHapticFeedback.current
     val view = LocalView.current
 
@@ -78,7 +81,7 @@ fun ObsidianSlideBar(
     Box(
         modifier = modifier
             .fillMaxHeight(0.62f)
-            .width(68.dp)
+            .width(56.dp)
             .pointerInput(letters) {
                 detectVerticalDragGestures(
                     onDragStart = { offset ->
@@ -107,30 +110,43 @@ fun ObsidianSlideBar(
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val cy = size.height / 2f
-            val arcCenterX = size.width + 58.dp.toPx()
+            val arcCenterX = size.width + 62.dp.toPx()
             val arcRadius = size.height * 0.48f
 
-            val topLeft = Offset(arcCenterX - arcRadius, cy - arcRadius)
-            val arcSize = Size(arcRadius * 2f, arcRadius * 2f)
-
-            // Smoked-glass semicircular rail
-            drawArc(
-                color = ObsidianColors.SmokedGlass,
-                startAngle = 128f,
-                sweepAngle = 104f,
-                useCenter = true,
-                topLeft = topLeft,
-                size = arcSize,
+            val arcRect = Rect(
+                left = arcCenterX - arcRadius,
+                top = cy - arcRadius,
+                right = arcCenterX + arcRadius,
+                bottom = cy + arcRadius,
             )
 
-            // Hairline silver border
+            // Smooth smoked-glass arc closed cleanly along the right screen edge (no sharp wedge)
+            val fillPath = Path().apply {
+                arcTo(arcRect, startAngleDegrees = 132f, sweepAngleDegrees = 96f, forceMoveTo = true)
+                lineTo(size.width, 0f)
+                lineTo(size.width, size.height)
+                close()
+            }
+            drawPath(
+                path = fillPath,
+                brush = Brush.horizontalGradient(
+                    colors = listOf(
+                        ObsidianColors.SmokedGlassBase.copy(alpha = 0.72f),
+                        ObsidianColors.SmokedGlassBase.copy(alpha = 0.45f),
+                    ),
+                    startX = 0f,
+                    endX = size.width,
+                ),
+            )
+
+            // Hairline silver border along the curved outer edge only
             drawArc(
                 color = ObsidianColors.HairlineBorder,
-                startAngle = 128f,
-                sweepAngle = 104f,
+                startAngle = 132f,
+                sweepAngle = 96f,
                 useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
+                topLeft = Offset(arcRect.left, arcRect.top),
+                size = Size(arcRadius * 2f, arcRadius * 2f),
                 style = Stroke(width = ObsidianTokens.HairlineWidth.toPx(), cap = StrokeCap.Round),
             )
 
@@ -138,13 +154,12 @@ fun ObsidianSlideBar(
             inactivePaint.textSize = 10.sp.toPx()
 
             val clampedActive = activeIndex.coerceIn(0, letters.lastIndex)
-            val letterRadius = arcRadius - 20.dp.toPx()
+            val letterRadius = arcRadius - 18.dp.toPx()
 
-            // Draw letters curved along the arc
             val count = letters.size
             for (i in 0 until count) {
                 val t = if (count == 1) 0.5f else i.toFloat() / (count - 1).toFloat()
-                val angleDeg = 134f + t * 92f
+                val angleDeg = 136f + t * 88f
                 val rad = angleDeg * PI / 180.0
                 val cosA = cos(rad).toFloat()
                 val sinA = sin(rad).toFloat()
@@ -165,7 +180,6 @@ fun ObsidianSlideBar(
                     paint,
                 )
 
-                // Tiny horizontal silver pointer tick beside active letter
                 if (isSelected) {
                     val tickOuterX = arcCenterX + cosA * (arcRadius - 3.dp.toPx())
                     val tickInnerX = arcCenterX + cosA * (arcRadius - 9.dp.toPx())

@@ -47,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -373,7 +374,7 @@ fun AlphabetOverlay(
             userScrollEnabled = !isScrubbing,
             contentPadding = PaddingValues(
                 top = topPad,
-                bottom = bottomPad,
+                bottom = maxOf(bottomPad, 108.dp),
                 start = startPad,
                 end = endPad,
             ),
@@ -601,15 +602,24 @@ fun AlphabetOverlay(
             }
         }
 
-        ObsidianSearchCapsule(
-            placeholder = "Search Apps",
-            onClick = { if (!isScrubbing && isActive) onOpenSearch() },
+        Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(Color.Transparent, ObsidianColors.PitchBlack),
+                    ),
+                )
                 .navigationBarsPadding()
-                .padding(bottom = 12.dp)
+                .padding(top = 24.dp, bottom = 12.dp)
                 .graphicsLayer { alpha = otherSectionsAlphaState.value },
-        )
+        ) {
+            ObsidianSearchCapsule(
+                placeholder = "Search Apps",
+                onClick = { if (!isScrubbing && isActive) onOpenSearch() },
+            )
+        }
     }
 }
 
