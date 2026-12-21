@@ -126,6 +126,8 @@ import io.github.bonfiglioalessio.openlauncher.ui.components.NiagaraWaveRail
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianControlCenter
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianDynamicIsland
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianMusicPill
+import io.github.bonfiglioalessio.openlauncher.util.ObsidianReleaseInfo
+import io.github.bonfiglioalessio.openlauncher.util.ObsidianUpdater
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianSearchCapsule
 import io.github.bonfiglioalessio.openlauncher.ui.components.ObsidianSlideBar
 import io.github.bonfiglioalessio.openlauncher.ui.components.RotaryVolumeDial
@@ -1267,6 +1269,12 @@ fun HomeScreen(
 
             if (isHomeUiMode) {
                 var showControlCenter by remember { mutableStateOf(false) }
+                var availableUpdate by remember { mutableStateOf<ObsidianReleaseInfo?>(null) }
+                LaunchedEffect(Unit) {
+                    if (ObsidianUpdater.shouldCheckToday(context)) {
+                        availableUpdate = ObsidianUpdater.checkForUpdate(context)
+                    }
+                }
                 // Main Home empty canvas swipe-down trigger for Control Center (avoids ColorOS status bar, dial, and music pill)
                 Box(
                     modifier = Modifier
