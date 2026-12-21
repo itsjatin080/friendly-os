@@ -171,6 +171,7 @@ import kotlinx.coroutines.withContext
 import io.github.bonfiglioalessio.openlauncher.ui.theme.LocalHomeDarkText
 import io.github.bonfiglioalessio.openlauncher.ui.theme.LocalUse24hClock
 import io.github.bonfiglioalessio.openlauncher.util.ClockFormat
+import io.github.bonfiglioalessio.openlauncher.util.ClockStyle
 import io.github.bonfiglioalessio.openlauncher.ui.theme.LightWallpaperOverlayText
 import io.github.bonfiglioalessio.openlauncher.ui.theme.WallpaperOverlayText
 import io.github.bonfiglioalessio.openlauncher.ui.components.LocalInvertOutlineIcons
