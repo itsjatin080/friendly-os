@@ -72,15 +72,6 @@
             </intent-filter>
         </service>
 
-        <activity
-            android:name=".ObsidianCrashRecoveryActivity"
-            android:exported="false"
-            android:process=":crash"
-            android:excludeFromRecents="true"
-            android:taskAffinity=""
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.OpenLauncher" />
-
         <service
             android:name=".service.ScreenLockAccessibilityService"
             android:exported="true"

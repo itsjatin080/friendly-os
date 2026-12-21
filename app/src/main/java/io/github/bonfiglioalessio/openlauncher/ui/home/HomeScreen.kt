@@ -21,6 +21,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -1282,7 +1283,7 @@ fun HomeScreen(
                 ObsidianMusicPill(
                     state = mediaState,
                     onTogglePlayPause = { viewModel.toggleMediaPlayPause() },
-                    onOpenApp = { viewModel.openMediaApp() },
+                    onOpenApp = { viewModel.openMediaApp(context) },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .navigationBarsPadding()
@@ -1308,17 +1309,17 @@ fun HomeScreen(
 
             if (isAlphabetBrowse && appIndex.railEntries.isNotEmpty()) {
                 val railLetters = remember(appIndex.railEntries) {
-                    appIndex.railEntries.mapNotNull { it.label.firstOrNull() }
+                    appIndex.railEntries.filterIsInstance<RailEntry.Letter>().map { it.char }
                 }
-                val activeRailIndex = remember(currentRailEntry, appIndex.railEntries) {
-                    appIndex.railEntries.indexOf(currentRailEntry).coerceAtLeast(0)
+                val activeRailIndex = remember(currentRailEntry, railLetters) {
+                    railLetters.indexOf((currentRailEntry as? RailEntry.Letter)?.char).coerceAtLeast(0)
                 }
                 if (railLetters.isNotEmpty()) {
                     ObsidianSlideBar(
                         letters = railLetters,
                         activeIndex = activeRailIndex,
-                        onLetterSelected = { idx, _ ->
-                            appIndex.railEntries.getOrNull(idx)?.let { viewModel.jumpToRailEntry(it) }
+                        onLetterSelected = { _, ch ->
+                            viewModel.jumpToRailEntry(RailEntry.Letter(ch))
                         },
                         modifier = Modifier.align(Alignment.CenterEnd),
                     )
