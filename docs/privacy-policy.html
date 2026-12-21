@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenLauncher - Privacy Policy</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+        h1 { font-size: 1.8em; }
+        h2 { font-size: 1.3em; margin-top: 2em; }
+        p { margin: 0.8em 0; }
+        .date { color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>OpenLauncher - Privacy Policy</h1>
+    <p class="date">Last updated: December 10, 2026</p>
+
+    <h2>Overview</h2>
+    <p>OpenLauncher is an open-source Android launcher. Your privacy is important to us. This policy explains what data the app accesses and how it is handled.</p>
+
+    <h2>Data collection and usage</h2>
+    <p><strong>OpenLauncher does not collect, store, reuse, or share any personal data whatsoever.</strong> OpenLauncher does not request the <code>INTERNET</code> permission. All your data (favorites, folders, Home shortcuts, widget configuration, search history counts, local to-dos, and preferences) exists <strong>locally on your device only</strong>. No data ever leaves your device. There are no servers, no analytics, no telemetry, and no data reuse of any kind.</p>
+
+    <h2>Permissions</h2>
+    <p>OpenLauncher requests only the permissions strictly required for launcher functionality:</p>
+    <ul>
+        <li><strong>Query all packages (<code>QUERY_ALL_PACKAGES</code>)</strong> &mdash; Required to list and launch installed apps, which is the core function of a home launcher.</li>
+        <li><strong>Expand status bar (<code>EXPAND_STATUS_BAR</code>)</strong> &mdash; Used by the swipe-down gesture on Home to pull down Android's notification shade.</li>
+        <li><strong>Request delete packages (<code>REQUEST_DELETE_PACKAGES</code>)</strong> &mdash; Used by the Uninstall action in the app options modal (handled by the system package installer).</li>
+        <li><strong>Access hidden profiles (<code>ACCESS_HIDDEN_PROFILES</code>, Android 15+)</strong> &mdash; Used so the default launcher can display and unlock the Private Space profile section in the drawer. Private Space apps are never persisted (excluded from favorites, folders, Home shortcuts, search history, recent installs, hidden apps, widgets, and gestures), and their icons are evicted from memory when locked.</li>
+        <li><strong>Read calendar (<code>READ_CALENDAR</code>, optional)</strong> &mdash; Read-only local access used to show upcoming appointments in the Home Glance banner and Daily Timeline alongside local To-Dos. Calendar data is never saved externally or transmitted.</li>
+        <li><strong>Read contacts (<code>READ_CONTACTS</code>, optional)</strong> &mdash; Requested only when you turn on <em>Settings &rarr; Search contacts</em>. Contact names are read while Search is open to show matching contacts, kept in memory only, and never saved, backed up or transmitted.</li>
+        <li><strong>Notification access (optional)</strong> &mdash; Used to display media playback controls, notification badges and single-line previews on favorite apps/folders, and the Notification Hub. Notification titles and short text summaries are processed ephemerally in RAM only and are never written to disk or transmitted.</li>
+        <li><strong>Accessibility service (optional)</strong> &mdash; Used strictly to execute the system lock-screen action (<code>GLOBAL_ACTION_LOCK_SCREEN</code>) when you enable double-tap-to-lock and double-tap empty wallpaper space on Home. Declared with <code>canRetrieveWindowContent="false"</code>, ignores all accessibility events, never reads screen content or inputs, and displays an explicit in-app disclosure dialog before opening Android Accessibility Settings.</li>
+    </ul>
+
+    <h2>Third-party services</h2>
+    <p>OpenLauncher does not integrate any third-party analytics, advertising, billing, or tracking SDKs.</p>
+
+    <h2>Data retention and deletion</h2>
+    <p>OpenLauncher does not collect or store any data on external servers. All local preferences and favorites are stored <strong>locally on your device only</strong> and retained while the app is installed.</p>
+    <p>To delete all app data, go to <strong>Settings &gt; Apps &gt; OpenLauncher &gt; Storage &gt; Clear data</strong>. Uninstalling the app removes all locally stored data.</p>
+
+    <h2>Children's privacy</h2>
+    <p>OpenLauncher does not knowingly collect any data from children. The app does not collect data from anyone.</p>
+
+    <h2>Open source</h2>
+    <p>OpenLauncher is open source under the GPL v3 license. You can review the complete source code at <a href="https://github.com/bonfiglioalessio/openLauncher">github.com/bonfiglioalessio/openLauncher</a>.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy is updated, the changes will be posted on this page with an updated date.</p>
+
+    <h2>Contact</h2>
+    <p>If you have questions about this privacy policy, you can reach us via GitHub at <a href="https://github.com/bonfiglioalessio/openLauncher/issues">github.com/bonfiglioalessio/openLauncher/issues</a>.</p>
+</body>
+</html>
