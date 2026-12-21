@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.bonfiglioalessio.openlauncher.R
 import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianColors
-import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianTokens
+import io.github.bonfiglioalessio.openlauncher.ui.theme.obsidianLiquidGlass
 
 /**
  * Slim bottom frosted-glass Search capsule for Obsidian Launcher.
@@ -56,9 +56,7 @@ fun ObsidianSearchCapsule(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(46.dp)
-                .clip(capsuleShape)
-                .background(ObsidianColors.SmokedGlass)
-                .border(ObsidianTokens.HairlineWidth, ObsidianColors.HairlineBorder, capsuleShape)
+                .obsidianLiquidGlass(capsuleShape)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = ripple(bounded = true, color = ObsidianColors.LuminousWhite.copy(alpha = 0.14f)),

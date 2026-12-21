@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import io.github.bonfiglioalessio.openlauncher.R
 import io.github.bonfiglioalessio.openlauncher.data.media.MediaPlaybackState
 import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianColors
-import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianTokens
+import io.github.bonfiglioalessio.openlauncher.ui.theme.obsidianLiquidGlass
 
 private val WAVEFORM_HEIGHTS = floatArrayOf(
     0.18f, 0.28f, 0.42f, 0.22f, 0.56f, 0.85f, 0.62f, 0.35f, 0.72f, 0.94f,
@@ -58,9 +58,7 @@ fun ObsidianMusicPill(
             .fillMaxWidth()
             .padding(horizontal = 24.dp)
             .height(54.dp)
-            .clip(pillShape)
-            .background(ObsidianColors.SmokedGlass)
-            .border(ObsidianTokens.HairlineWidth, ObsidianColors.HairlineBorderStrong, pillShape)
+            .obsidianLiquidGlass(pillShape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = ripple(bounded = true, color = ObsidianColors.LuminousWhite.copy(alpha = 0.14f)),

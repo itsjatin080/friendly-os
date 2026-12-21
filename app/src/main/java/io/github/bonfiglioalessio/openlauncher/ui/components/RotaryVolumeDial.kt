@@ -82,21 +82,14 @@ fun RotaryVolumeDial(
     var isActive by remember { mutableStateOf(false) }
     var autoHideJob by remember { mutableStateOf<Job?>(null) }
 
-    // 0f = idle edge handle, 1f = expanded dial
-    val expandProgress = remember { Animatable(0f) }
+    // Always visible on Home right edge (1f = expanded dial)
+    val expandProgress = remember { Animatable(1f) }
 
     fun scheduleAutoHide() {
         autoHideJob?.cancel()
         autoHideJob = scope.launch {
             delay(2_000L)
             isActive = false
-            expandProgress.animateTo(
-                targetValue = 0f,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioNoBouncy,
-                    stiffness = Spring.StiffnessMediumLow,
-                ),
-            )
         }
     }
 

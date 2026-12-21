@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianColors
 import io.github.bonfiglioalessio.openlauncher.ui.theme.ObsidianTokens
+import io.github.bonfiglioalessio.openlauncher.ui.theme.obsidianLiquidGlass
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -203,7 +204,6 @@ fun ObsidianSlideBar(
 fun Modifier.obsidianFocusedAppPill(): Modifier {
     val shape = RoundedCornerShape(16.dp)
     return this
-        .background(ObsidianColors.SmokedGlass, shape)
-        .border(ObsidianTokens.HairlineWidth, ObsidianColors.HairlineBorder, shape)
+        .obsidianLiquidGlass(shape)
         .padding(horizontal = 12.dp, vertical = 6.dp)
 }

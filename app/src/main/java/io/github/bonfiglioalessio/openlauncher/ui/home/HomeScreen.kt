@@ -857,8 +857,9 @@ fun HomeScreen(
                             },
                             clockFontPreset = homePrefs.clockFontPreset,
                             clockFontCustomName = homePrefs.clockFontCustomName,
-                            clockStyle = homePrefs.clockStyle,
+                            clockStyle = ClockStyle.MINIMAL.id,
                             clockFormat = homePrefs.clockFormat,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }
@@ -937,8 +938,8 @@ fun HomeScreen(
                     }
                 }
 
-                if (homePrefs.showFavoritesOnHome) {
-                    if (homeEntries.isEmpty()) {
+                if (homePrefs.showFavoritesOnHome && homeEntries.isNotEmpty()) {
+                    if (false) {
                         item(key = "home_empty_favorites") {
                             Column(modifier = Modifier.fillMaxWidth()) {
                                 Text(
@@ -1265,15 +1266,14 @@ fun HomeScreen(
 
             if (isHomeUiMode) {
                 var showControlCenter by remember { mutableStateOf(false) }
-                // Top-edge pull-down trigger zone for Control Center
+                // Main Home empty canvas swipe-down trigger for Control Center (avoids ColorOS status bar, dial, and music pill)
                 Box(
                     modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .fillMaxWidth()
-                        .height(36.dp)
+                        .fillMaxSize()
+                        .padding(top = 64.dp, end = 128.dp, bottom = 180.dp)
                         .pointerInput(Unit) {
                             detectVerticalDragGestures { _, dragAmount ->
-                                if (dragAmount > 18f) showControlCenter = true
+                                if (dragAmount > 22f) showControlCenter = true
                             }
                         },
                 )
